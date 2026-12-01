@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">VisionBox MR</string>
+    <string name="tagline_spatial">Spatial Mixed Reality for VR Box</string>
+    <string name="enter_vr_mode">دخول وضع الواقع المختلط (VR Box)</string>
+    <string name="camera_permission_title">مطلوب إذن الكاميرا للرؤية المحيطة</string>
+    <string name="camera_permission_desc">يحتاج التطبيق إلى الكاميرا الخلفية لعرض البث الحي (Passthrough) وتتبع حركة اليد والأصابع بدون لمس الشاشة.</string>
+    <string name="grant_camera_permission">منح إذن الكاميرا</string>
+    <string name="recenter_view">إعادة ضبط المركز</string>
+    <string name="input_mode_hand">تتبع اليد (Pinch)</string>
+    <string name="input_mode_gaze">تتبع النظر (Gaze + Dwell)</string>
+    <string name="lens_standard">عدسة قياسية 1.0x</string>
+    <string name="lens_ultrawide">عدسة واسعة 0.5x</string>
+    <string name="exit_vr">خروج</string>
+</resources>
