@@ -20,6 +20,15 @@ function boot(): void {
     '4K Virtual Display • Wireless Phone Screen Share • High-Precision Camera Hand Touch Sensors'
   );
 
+  const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+  // Android WebView does not reliably expose immersive WebXR. Start the XR Blocks
+  // mobile simulator automatically so the app opens into its workspace instead
+  // of remaining on the XR entry screen.
+  if (isMobile) {
+    options.formFactor = 'mobile';
+  }
+
   // Enable native WebXR hand tracking, gestures, reticles, transitions, and hardware composition layers
   options.enableHands();
   options.hands.visualization = false;
@@ -27,7 +36,6 @@ function boot(): void {
   options.enableReticles();
   options.enableLayers();
   options.enableXRTransitions();
-  const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
   options.setFramebufferScaleFactor(
     isMobile && window.devicePixelRatio > 2 ? 0.85 : 'native'
   );
