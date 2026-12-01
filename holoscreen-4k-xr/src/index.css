@@ -1,0 +1,307 @@
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap');
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: 'Google Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: #050811;
+  color: #f4f7fb;
+  line-height: 24px;
+  overscroll-behavior: none;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+body {
+  background-image: url('bg.svg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+a {
+  color: #38bdf8;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button {
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.background-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+#XRButtonWrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1.75rem;
+  text-align: center;
+  padding: 1.5rem;
+  box-sizing: border-box;
+  background: radial-gradient(circle at top, #0f172a 0%, #050811 76%);
+  pointer-events: auto;
+}
+
+#XRButtonWrapper h1 {
+  font-weight: 500;
+  font-size: 2.5rem;
+  margin: 0;
+  color: #fff;
+  letter-spacing: -0.02rem;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+}
+
+#XRButtonWrapper p {
+  max-width: 600px;
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.XRButton {
+  background: linear-gradient(135deg, #d4e8ff 40%, #a5f3fc 100%);
+  color: #030712;
+  border: none;
+  cursor: pointer;
+  text-transform: none;
+  border-radius: 9999px;
+  font-family: 'Google Sans', sans-serif;
+  font-weight: 500;
+  font-size: 1.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 22px 44px;
+  min-width: 260px;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+  box-shadow: 0 8px 32px rgba(56, 189, 248, 0.28);
+}
+
+.XRButton::after {
+  content: '';
+  display: block;
+  width: 26px;
+  height: 26px;
+  background: url("data:image/svg+xml,%3Csvg width='28' height='28' viewBox='0 0 28 28' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M13.9998 4.66699L12.3548 6.31199L18.8648 12.8337H4.6665V15.167H18.8648L12.3548 21.6887L13.9998 23.3337L23.3332 14.0003L13.9998 4.66699Z' fill='black'/%3E%3C/svg%3E")
+    no-repeat center center;
+  background-size: contain;
+}
+
+.XRButton:hover {
+  transform: scale(1.02);
+  box-shadow: 0 10px 38px rgba(56, 189, 248, 0.42);
+}
+
+.XRButton:active {
+  transform: scale(0.98);
+}
+
+/* Mobile Phone Cast Sender Shell */
+.cast-shell {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: radial-gradient(circle at top, #0f172a 0%, #050811 72%);
+  overflow-y: auto;
+  z-index: 50;
+}
+
+.cast-card {
+  width: 100%;
+  max-width: 440px;
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cast-badge {
+  align-self: flex-start;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  background: rgba(56, 189, 248, 0.14);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+.cast-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: #f8fafc;
+  line-height: 1.3;
+}
+
+.cast-subtitle {
+  margin: 0;
+  font-size: 14px;
+  color: #94a3b8;
+  line-height: 1.6;
+}
+
+.cast-room-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(2, 6, 23, 0.75);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 14px;
+  padding: 12px 16px;
+}
+
+.cast-room-code {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #22d3ee;
+}
+
+.cast-status {
+  font-size: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(30, 41, 59, 0.75);
+  color: #e2e8f0;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  line-height: 1.5;
+}
+
+.cast-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cast-btn {
+  width: 100%;
+  border: none;
+  border-radius: 14px;
+  padding: 14px 18px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.cast-btn:active {
+  transform: scale(0.98);
+}
+
+.cast-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.cast-btn-primary {
+  background: linear-gradient(135deg, #06b6d4, #3b82f6);
+  color: #ffffff;
+}
+
+.cast-btn-secondary {
+  background: rgba(51, 65, 85, 0.8);
+  color: #f1f5f9;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.cast-btn-danger {
+  background: rgba(239, 68, 68, 0.2);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+}
+
+.cast-preview-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #020617;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.cast-preview-video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.cast-remote-cursor {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  border: 2px solid #22d3ee;
+  background: rgba(34, 211, 238, 0.35);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  display: none;
+}
+
+@media (max-width: 640px) {
+  #XRButtonWrapper {
+    gap: 1.1rem;
+    padding: max(1rem, env(safe-area-inset-top)) 1rem max(1.25rem, env(safe-area-inset-bottom));
+  }
+
+  #XRButtonWrapper h1 {
+    font-size: 1.75rem;
+  }
+
+  #XRButtonWrapper p {
+    font-size: 0.95rem;
+  }
+
+  .XRButton {
+    font-size: 1.1rem;
+    padding: 16px 28px;
+    min-width: 220px;
+    gap: 12px;
+  }
+
+  .cast-card {
+    padding: 16px;
+    border-radius: 18px;
+  }
+}

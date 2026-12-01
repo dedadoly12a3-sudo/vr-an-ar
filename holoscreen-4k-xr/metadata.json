@@ -1,0 +1,6 @@
+{
+  "name": "HoloScreen 4K XR",
+  "description": "Ultra-smooth 4K spatial virtual display with wireless phone screen casting and high-precision camera hand touch sensors.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": []
+}
