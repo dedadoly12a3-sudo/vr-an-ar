@@ -1,6 +1,0 @@
-{
-  "name": "VisionBox MR",
-  "description": "Native Android Mixed Reality VR Box app with stereoscopic CameraX passthrough, OpenGL ES barrel distortion, 3DoF head tracking, visionOS-style glassmorphic floating UI, and contactless hand-pinch & gaze interaction.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
