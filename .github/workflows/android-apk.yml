@@ -1,0 +1,61 @@
+name: Build CardboardXR Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - cardboardxr-native-1.2.3
+    paths:
+      - "CardboardXR-Android-Native/**"
+      - ".github/workflows/android-apk.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build debug APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Verify Android project exists
+        shell: bash
+        run: |
+          if [ ! -f "CardboardXR-Android-Native/settings.gradle" ] && [ ! -f "CardboardXR-Android-Native/settings.gradle.kts" ]; then
+            echo "::error::The CardboardXR-Android-Native project files are not in this branch yet."
+            echo "Upload the complete contents of the source ZIP into CardboardXR-Android-Native/, including app/src/main/assets/models/*.onnx."
+            exit 1
+          fi
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK packages
+        run: sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Run unit tests and build APK
+        working-directory: CardboardXR-Android-Native
+        run: |
+          gradle --no-daemon testDebugUnitTest
+          gradle --no-daemon assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: CardboardXR-debug-APK
+          path: CardboardXR-Android-Native/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
